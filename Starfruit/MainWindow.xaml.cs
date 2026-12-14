@@ -29,29 +29,52 @@ namespace Starfruit
                 {
                     if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
                     {
-                        WebView.Source = new Uri(AddressBar_TextBox.Text);
+                        string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
+                        WebView.Source = new Uri(escapedLink);
+                        AddressBar_TextBox.Text = WebView.Source.ToString();
                     }
                     else
                     {
-                        WebView.Source = new Uri("https://google.com/search?q=" + AddressBar_TextBox.Text);
+                        Search();
                     }
                 }
                 else if (AddressBar_TextBox.Text.Contains("."))
                 {
                     if (Uri.TryCreate("https://" + AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
                     {
-                        WebView.Source = new Uri("https://" + AddressBar_TextBox.Text);
+                        string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
+                        WebView.Source = new Uri("https://" + escapedLink);
+                        AddressBar_TextBox.Text = WebView.Source.ToString();
                     }
                     else
                     {
-                        WebView.Source = new Uri("https://google.com/search?q=" + AddressBar_TextBox.Text);
+                        Search();
+                    }
+                }
+                else if (AddressBar_TextBox.Text.ToLower().Contains("localhost"))
+                {
+                    if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
+                    {
+                        WebView.Source = address;
+                        AddressBar_TextBox.Text = WebView.Source.ToString();
+                    }
+                    else
+                    {
+                        Search();
                     }
                 }
                 else
                 {
-                    WebView.Source = new Uri("https://google.com/search?q=" + AddressBar_TextBox.Text);
+                    Search();
                 }
             }
+        }
+
+        private void Search()
+        {
+            string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
+            WebView.Source = new Uri("https://google.com/search?q=" + escapedLink);
+            AddressBar_TextBox.Text = WebView.Source.ToString();
         }
     }
 }
