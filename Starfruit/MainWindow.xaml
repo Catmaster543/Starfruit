@@ -10,7 +10,7 @@
     <DockPanel >
         <Grid DockPanel.Dock="Top" Height="40">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="72"/>
+                <ColumnDefinition Width="108"/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
@@ -23,6 +23,9 @@
                     <Button.Background>
                         <SolidColorBrush>lightblue</SolidColorBrush>
                     </Button.Background>
+                </Button>
+                <Button Click="RefreshButton_Click" Margin="5" Width="20" Height="20">
+
                 </Button>
             </StackPanel>
             <TextBox Margin="10" Grid.Column="1" VerticalAlignment="Top" Name="AddressBar_TextBox" KeyDown="AddressBar_TextBox_KeyDown"/>

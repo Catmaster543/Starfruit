@@ -19,6 +19,8 @@ namespace Starfruit
         public MainWindow()
         {
             InitializeComponent();
+
+            WebView.SourceChanged += WebView_SourceChanged;
         }
 
         private void AddressBar_TextBox_KeyDown(object sender, KeyEventArgs e)
@@ -31,7 +33,6 @@ namespace Starfruit
                     {
                         string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
                         WebView.Source = new Uri(escapedLink);
-                        AddressBar_TextBox.Text = WebView.Source.ToString();
                     }
                     else
                     {
@@ -44,7 +45,6 @@ namespace Starfruit
                     {
                         string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
                         WebView.Source = new Uri("https://" + escapedLink);
-                        AddressBar_TextBox.Text = WebView.Source.ToString();
                     }
                     else
                     {
@@ -56,7 +56,6 @@ namespace Starfruit
                     if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
                     {
                         WebView.Source = address;
-                        AddressBar_TextBox.Text = WebView.Source.ToString();
                     }
                     else
                     {
@@ -74,7 +73,6 @@ namespace Starfruit
         {
             string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
             WebView.Source = new Uri("https://google.com/search?q=" + escapedLink);
-            AddressBar_TextBox.Text = WebView.Source.ToString();
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
@@ -85,6 +83,16 @@ namespace Starfruit
         private void ForwardButton_Click(object sender, RoutedEventArgs e)
         {
             WebView.GoForward();
+        }
+
+        private void RefreshButton_Click(object sender, RoutedEventArgs e)
+        {
+            WebView.Reload();
+        }
+
+        private void WebView_SourceChanged(object? sender, Microsoft.Web.WebView2.Core.CoreWebView2SourceChangedEventArgs e)
+        {
+            AddressBar_TextBox.Text = WebView.Source.ToString();
         }
     }
 }
