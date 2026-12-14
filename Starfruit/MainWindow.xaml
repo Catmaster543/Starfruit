@@ -7,9 +7,12 @@
         xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <wv2:WebView2 Source="https://google.com">
+    <DockPanel >
+        <TextBox VerticalAlignment="Top" Name="AddressBar_TextBox" DockPanel.Dock="Top" KeyDown="AddressBar_TextBox_KeyDown">
+            
+        </TextBox>
+        <wv2:WebView2 Name="WebView" Source="https://google.com">
             
         </wv2:WebView2>
-    </Grid>
+    </DockPanel>
 </Window>

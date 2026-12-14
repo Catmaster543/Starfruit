@@ -20,5 +20,13 @@ namespace Starfruit
         {
             InitializeComponent();
         }
+
+        private void AddressBar_TextBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                WebView.Source = new Uri(AddressBar_TextBox.Text);
+            }
+        }
     }
 }
