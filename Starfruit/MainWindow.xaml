@@ -8,11 +8,31 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <DockPanel >
-        <TextBox VerticalAlignment="Top" Name="AddressBar_TextBox" DockPanel.Dock="Top" KeyDown="AddressBar_TextBox_KeyDown">
-            
-        </TextBox>
+        <Grid DockPanel.Dock="Top" Height="40">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="72"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Click="BackButton_Click" Margin="5" Width="20" Height="20">
+                    <Button.Background>
+                        <SolidColorBrush>Red</SolidColorBrush>
+                    </Button.Background>
+                </Button>
+                <Button Click="ForwardButton_Click" Margin="5" Width="20" Height="20">
+                    <Button.Background>
+                        <SolidColorBrush>lightblue</SolidColorBrush>
+                    </Button.Background>
+                </Button>
+            </StackPanel>
+            <TextBox Margin="10" Grid.Column="1" VerticalAlignment="Top" Name="AddressBar_TextBox" KeyDown="AddressBar_TextBox_KeyDown"/>
+            <StackPanel Orientation="Horizontal">
+
+            </StackPanel>
+        </Grid>
+
         <wv2:WebView2 Name="WebView" Source="https://google.com">
-            
+
         </wv2:WebView2>
     </DockPanel>
 </Window>

@@ -76,5 +76,15 @@ namespace Starfruit
             WebView.Source = new Uri("https://google.com/search?q=" + escapedLink);
             AddressBar_TextBox.Text = WebView.Source.ToString();
         }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            WebView.GoBack();
+        }
+
+        private void ForwardButton_Click(object sender, RoutedEventArgs e)
+        {
+            WebView.GoForward();
+        }
     }
 }
