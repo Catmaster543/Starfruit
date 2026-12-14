@@ -25,7 +25,32 @@ namespace Starfruit
         {
             if (e.Key == Key.Enter)
             {
-                WebView.Source = new Uri(AddressBar_TextBox.Text);
+                if (AddressBar_TextBox.Text.Contains("https://") || AddressBar_TextBox.Text.Contains("http://"))
+                {
+                    if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
+                    {
+                        WebView.Source = new Uri(AddressBar_TextBox.Text);
+                    }
+                    else
+                    {
+                        WebView.Source = new Uri("https://google.com/search?q=" + AddressBar_TextBox.Text);
+                    }
+                }
+                else if (AddressBar_TextBox.Text.Contains("."))
+                {
+                    if (Uri.TryCreate("https://" + AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
+                    {
+                        WebView.Source = new Uri("https://" + AddressBar_TextBox.Text);
+                    }
+                    else
+                    {
+                        WebView.Source = new Uri("https://google.com/search?q=" + AddressBar_TextBox.Text);
+                    }
+                }
+                else
+                {
+                    WebView.Source = new Uri("https://google.com/search?q=" + AddressBar_TextBox.Text);
+                }
             }
         }
     }
