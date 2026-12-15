@@ -14,17 +14,17 @@
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Click="BackButton_Click" Margin="5" Width="20" Height="20">
+                <Button Name="BackButton" Click="BackButton_Click" Margin="5" Width="20" Height="20">
                     <Button.Background>
                         <SolidColorBrush>Red</SolidColorBrush>
                     </Button.Background>
                 </Button>
-                <Button Click="ForwardButton_Click" Margin="5" Width="20" Height="20">
+                <Button Name="ForwardButton" Click="ForwardButton_Click" Margin="5" Width="20" Height="20">
                     <Button.Background>
                         <SolidColorBrush>lightblue</SolidColorBrush>
                     </Button.Background>
                 </Button>
-                <Button Click="RefreshButton_Click" Margin="5" Width="20" Height="20">
+                <Button Name="RefreshButton" Click="RefreshButton_Click" Margin="5" Width="20" Height="20">
 
                 </Button>
             </StackPanel>

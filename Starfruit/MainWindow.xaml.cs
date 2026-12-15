@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Microsoft.Web.WebView2.Core;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,11 +17,15 @@ namespace Starfruit
     /// </summary>
     public partial class MainWindow : Window
     {
+        CoreWebView2 coreWebView;
+
         public MainWindow()
         {
             InitializeComponent();
 
             WebView.SourceChanged += WebView_SourceChanged;
+            WebView.CoreWebView2InitializationCompleted += CoreWebView_InitCompleted;
+            
         }
 
         private void AddressBar_TextBox_KeyDown(object sender, KeyEventArgs e)
@@ -90,9 +95,35 @@ namespace Starfruit
             WebView.Reload();
         }
 
+        private void CoreWebView_HistoryChanged(object? sender, object e)
+        {
+            if (WebView.CanGoBack)
+            {
+                BackButton.IsEnabled = true;
+            }
+            else
+            {
+                BackButton.IsEnabled = false;
+            }
+            if (WebView.CanGoForward)
+            {
+                ForwardButton.IsEnabled = true;
+            }
+            else
+            {
+                ForwardButton.IsEnabled = false;
+            }
+        }
+
         private void WebView_SourceChanged(object? sender, Microsoft.Web.WebView2.Core.CoreWebView2SourceChangedEventArgs e)
         {
             AddressBar_TextBox.Text = WebView.Source.ToString();
+        }
+
+        private void CoreWebView_InitCompleted(object? sender, CoreWebView2InitializationCompletedEventArgs e)
+        {
+            coreWebView = WebView.CoreWebView2;
+            coreWebView.HistoryChanged += CoreWebView_HistoryChanged;
         }
     }
 }
