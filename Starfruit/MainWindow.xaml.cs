@@ -25,7 +25,6 @@ namespace Starfruit
 
             WebView.SourceChanged += WebView_SourceChanged;
             WebView.CoreWebView2InitializationCompleted += CoreWebView_InitCompleted;
-            
         }
 
         private void AddressBar_TextBox_KeyDown(object sender, KeyEventArgs e)
@@ -115,15 +114,22 @@ namespace Starfruit
             }
         }
 
-        private void WebView_SourceChanged(object? sender, Microsoft.Web.WebView2.Core.CoreWebView2SourceChangedEventArgs e)
+        private void WebView_SourceChanged(object? sender, CoreWebView2SourceChangedEventArgs e)
         {
             AddressBar_TextBox.Text = WebView.Source.ToString();
+            mainWindow.Title = coreWebView.DocumentTitle;
         }
 
         private void CoreWebView_InitCompleted(object? sender, CoreWebView2InitializationCompletedEventArgs e)
         {
             coreWebView = WebView.CoreWebView2;
             coreWebView.HistoryChanged += CoreWebView_HistoryChanged;
+            coreWebView.DocumentTitleChanged += CoreWebView_DocumentTitleChanged;
+        }
+
+        private void CoreWebView_DocumentTitleChanged(object? sender, object e)
+        {
+            mainWindow.Title = coreWebView.DocumentTitle;
         }
     }
 }
