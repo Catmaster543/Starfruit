@@ -13,9 +13,6 @@ using System.Windows.Shapes;
 
 namespace Starfruit
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         CoreWebView2 coreWebView;
@@ -169,6 +166,14 @@ namespace Starfruit
                 }
                 UpdateTexts();
             }
+        }
+
+        private void CloseTab_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            TabItem tabItem = button.TemplatedParent as TabItem;
+
+            TabControl.Items.Remove(tabItem);
         }
     }
 }
