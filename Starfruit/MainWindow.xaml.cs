@@ -20,7 +20,6 @@ namespace Starfruit
     {
         CoreWebView2 coreWebView;
         TabItem selectedTabItem;
-        CoreWebView2 currentCoreWebView;
         WebView2 currentWebView;
 
         public MainWindow()
@@ -123,30 +122,25 @@ namespace Starfruit
         private void WebView_SourceChanged(object? sender, CoreWebView2SourceChangedEventArgs e)
         {
             AddressBar_TextBox.Text = currentWebView.Source.ToString();
-            mainWindow.Title = currentCoreWebView.DocumentTitle;
+            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
         }
 
         private void UpdateTexts()
         {
             AddressBar_TextBox.Text = currentWebView.Source.ToString();
-            /*if (currentCoreWebView != null)
-            {
-                mainWindow.Title = currentCoreWebView.DocumentTitle;
-            }
-            */
         }
 
         private void CoreWebView_InitCompleted(object? sender, CoreWebView2InitializationCompletedEventArgs e)
         {
-            currentCoreWebView = currentWebView.CoreWebView2;
-            currentCoreWebView.HistoryChanged += CoreWebView_HistoryChanged;
-            currentCoreWebView.DocumentTitleChanged += CoreWebView_DocumentTitleChanged;
-            mainWindow.Title = currentCoreWebView.DocumentTitle;
+            currentWebView.CoreWebView2.HistoryChanged += CoreWebView_HistoryChanged;
+            currentWebView.CoreWebView2.DocumentTitleChanged += CoreWebView_DocumentTitleChanged;
+            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
         }
 
         private void CoreWebView_DocumentTitleChanged(object? sender, object e)
         {
-            mainWindow.Title = currentCoreWebView.DocumentTitle;
+            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
+            selectedTabItem.Header = currentWebView.CoreWebView2.DocumentTitle;
         }
 
         private void AddTab_ButtonClicked(object sender, RoutedEventArgs e)
@@ -165,9 +159,9 @@ namespace Starfruit
             {
                 selectedTabItem = (TabItem)TabControl.SelectedItem;
                 currentWebView = (WebView2)selectedTabItem.Content;
-                if (currentCoreWebView != null)
+                if (currentWebView.CoreWebView2 != null)
                 {
-                    currentCoreWebView = currentWebView.CoreWebView2;
+                    mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
                 }
                 else
                 {

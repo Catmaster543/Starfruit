@@ -103,13 +103,13 @@
         <SolidColorBrush x:Key="TabItem.Selected.Border1" Color="#ACACAC"/>
         <SolidColorBrush x:Key="TabItem.Disabled.Background" Color="#F0F0F0"/>
         <SolidColorBrush x:Key="TabItem.Disabled.Border" Color="#D9D9D9"/>
-        <Style x:Key="TabItemStarfruit" TargetType="{x:Type TabItem}">
+        <Style TargetType="{x:Type TabItem}">
             <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="Background" Value="{StaticResource TabItem.Static.Background}"/>
             <Setter Property="BorderBrush" Value="{StaticResource TabItem.Static.Border}"/>
             <Setter Property="Margin" Value="0"/>
-            <Setter Property="Padding" Value="10,22,6,2"/>
+            <Setter Property="Padding" Value="5,5,5,2"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="VerticalContentAlignment" Value="Stretch"/>
             <Setter Property="Template">
@@ -316,7 +316,7 @@
         </Grid>
 
         <TabControl Name="TabControl" SelectionChanged="TabControl_SelectionChanged" Style="{DynamicResource Tabs}" DockPanel.Dock="Top">
-            <TabItem Style="{DynamicResource TabItemStarfruit}">
+            <TabItem Header="Google.com (hledat googlem)">
                 <wv2:WebView2 Name="WebView" Source="https://google.com">
 
                 </wv2:WebView2>
