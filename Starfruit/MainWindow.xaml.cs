@@ -1,4 +1,5 @@
 ﻿using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.Wpf;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,6 +19,9 @@ namespace Starfruit
     public partial class MainWindow : Window
     {
         CoreWebView2 coreWebView;
+        TabItem selectedTabItem;
+        CoreWebView2 currentCoreWebView;
+        WebView2 currentWebView;
 
         public MainWindow()
         {
@@ -25,6 +29,8 @@ namespace Starfruit
 
             WebView.SourceChanged += WebView_SourceChanged;
             WebView.CoreWebView2InitializationCompleted += CoreWebView_InitCompleted;
+
+            currentWebView = WebView;
         }
 
         private void AddressBar_TextBox_KeyDown(object sender, KeyEventArgs e)
@@ -36,7 +42,7 @@ namespace Starfruit
                     if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
                     {
                         string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
-                        WebView.Source = new Uri(escapedLink);
+                        currentWebView.Source = new Uri(escapedLink);
                     }
                     else
                     {
@@ -48,7 +54,7 @@ namespace Starfruit
                     if (Uri.TryCreate("https://" + AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
                     {
                         string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
-                        WebView.Source = new Uri("https://" + escapedLink);
+                        currentWebView.Source = new Uri("https://" + escapedLink);
                     }
                     else
                     {
@@ -59,7 +65,7 @@ namespace Starfruit
                 {
                     if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
                     {
-                        WebView.Source = address;
+                        currentWebView.Source = address;
                     }
                     else
                     {
@@ -76,27 +82,27 @@ namespace Starfruit
         private void Search()
         {
             string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
-            WebView.Source = new Uri("https://google.com/search?q=" + escapedLink);
+            currentWebView.Source = new Uri("https://google.com/search?q=" + escapedLink);
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            WebView.GoBack();
+            currentWebView.GoBack();
         }
 
         private void ForwardButton_Click(object sender, RoutedEventArgs e)
         {
-            WebView.GoForward();
+            currentWebView.GoForward();
         }
 
         private void RefreshButton_Click(object sender, RoutedEventArgs e)
         {
-            WebView.Reload();
+            currentWebView.Reload();
         }
 
         private void CoreWebView_HistoryChanged(object? sender, object e)
         {
-            if (WebView.CanGoBack)
+            if (currentWebView.CanGoBack)
             {
                 BackButton.IsEnabled = true;
             }
@@ -104,7 +110,7 @@ namespace Starfruit
             {
                 BackButton.IsEnabled = false;
             }
-            if (WebView.CanGoForward)
+            if (currentWebView.CanGoForward)
             {
                 ForwardButton.IsEnabled = true;
             }
@@ -116,20 +122,59 @@ namespace Starfruit
 
         private void WebView_SourceChanged(object? sender, CoreWebView2SourceChangedEventArgs e)
         {
-            AddressBar_TextBox.Text = WebView.Source.ToString();
-            mainWindow.Title = coreWebView.DocumentTitle;
+            AddressBar_TextBox.Text = currentWebView.Source.ToString();
+            mainWindow.Title = currentCoreWebView.DocumentTitle;
+        }
+
+        private void UpdateTexts()
+        {
+            AddressBar_TextBox.Text = currentWebView.Source.ToString();
+            /*if (currentCoreWebView != null)
+            {
+                mainWindow.Title = currentCoreWebView.DocumentTitle;
+            }
+            */
         }
 
         private void CoreWebView_InitCompleted(object? sender, CoreWebView2InitializationCompletedEventArgs e)
         {
-            coreWebView = WebView.CoreWebView2;
-            coreWebView.HistoryChanged += CoreWebView_HistoryChanged;
-            coreWebView.DocumentTitleChanged += CoreWebView_DocumentTitleChanged;
+            currentCoreWebView = currentWebView.CoreWebView2;
+            currentCoreWebView.HistoryChanged += CoreWebView_HistoryChanged;
+            currentCoreWebView.DocumentTitleChanged += CoreWebView_DocumentTitleChanged;
+            mainWindow.Title = currentCoreWebView.DocumentTitle;
         }
 
         private void CoreWebView_DocumentTitleChanged(object? sender, object e)
         {
-            mainWindow.Title = coreWebView.DocumentTitle;
+            mainWindow.Title = currentCoreWebView.DocumentTitle;
+        }
+
+        private void AddTab_ButtonClicked(object sender, RoutedEventArgs e)
+        {
+            TabItem tabItem = new TabItem();
+            WebView2 tabView = new WebView2();
+            tabView.Source = new Uri("https://google.com");
+            tabItem.Content = tabView;
+            TabControl.Items.Add(tabItem);
+            TabControl.SelectedItem = tabItem;
+        }
+
+        private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sender is not Button button)
+            {
+                selectedTabItem = (TabItem)TabControl.SelectedItem;
+                currentWebView = (WebView2)selectedTabItem.Content;
+                if (currentCoreWebView != null)
+                {
+                    currentCoreWebView = currentWebView.CoreWebView2;
+                }
+                else
+                {
+                    currentWebView.CoreWebView2InitializationCompleted += CoreWebView_InitCompleted;
+                }
+                UpdateTexts();
+            }
         }
     }
 }
