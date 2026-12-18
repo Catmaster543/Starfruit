@@ -173,7 +173,30 @@ namespace Starfruit
             Button button = sender as Button;
             TabItem tabItem = button.TemplatedParent as TabItem;
 
-            TabControl.Items.Remove(tabItem);
+            if (tabItem == selectedTabItem)
+            {
+                int currentIndex = TabControl.SelectedIndex;
+                if (currentIndex - 1 >= 0 && TabControl.Items.Count > 1)
+                {
+                    TabControl.SelectedIndex = currentIndex - 1;
+                    selectedTabItem = (TabItem)TabControl.Items[currentIndex - 1];
+                    TabControl.Items.Remove(tabItem);
+                }
+                else if (currentIndex - 1 < 0 && TabControl.Items.Count > 1)
+                {
+                    TabControl.SelectedIndex = currentIndex + 1;
+                    selectedTabItem = (TabItem)TabControl.Items[currentIndex + 1];
+                    TabControl.Items.Remove(tabItem);
+                }
+                else
+                {
+                    mainWindow.Close();
+                }
+            }
+            else
+            {
+                TabControl.Items.Remove(tabItem);
+            }
         }
     }
 }
