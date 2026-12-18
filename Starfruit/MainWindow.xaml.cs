@@ -23,10 +23,16 @@ namespace Starfruit
         {
             InitializeComponent();
 
-            WebView.SourceChanged += WebView_SourceChanged;
-            WebView.CoreWebView2InitializationCompleted += CoreWebView_InitCompleted;
+            WebView2 tabView = new WebView2();
+            tabView.Source = new Uri("https://google.com");
+            Default_TabItem.Tag = tabView;
+            WebView_Grid.Children.Add(tabView);
 
-            currentWebView = WebView;
+            tabView.SourceChanged += WebView_SourceChanged;
+            tabView.CoreWebView2InitializationCompleted += CoreWebView_InitCompleted;
+            Default_TabItem.Tag = tabView;
+
+            currentWebView = tabView;
         }
 
         private void AddressBar_TextBox_KeyDown(object sender, KeyEventArgs e)
@@ -121,7 +127,7 @@ namespace Starfruit
             AddressBar_TextBox.Text = currentWebView.Source.ToString();
             mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
         }
-
+        
         private void UpdateTexts()
         {
             AddressBar_TextBox.Text = currentWebView.Source.ToString();
@@ -145,7 +151,8 @@ namespace Starfruit
             TabItem tabItem = new TabItem();
             WebView2 tabView = new WebView2();
             tabView.Source = new Uri("https://google.com");
-            tabItem.Content = tabView;
+            tabItem.Tag = tabView;
+            WebView_Grid.Children.Add(tabView);
             TabControl.Items.Add(tabItem);
             TabControl.SelectedItem = tabItem;
         }
@@ -154,8 +161,16 @@ namespace Starfruit
         {
             if (sender is not Button button)
             {
+                if (currentWebView != null)
+                {
+                    currentWebView.Visibility = Visibility.Collapsed;
+                }
+                
                 selectedTabItem = (TabItem)TabControl.SelectedItem;
-                currentWebView = (WebView2)selectedTabItem.Content;
+                currentWebView = (WebView2)selectedTabItem.Tag;
+
+                currentWebView.Visibility = Visibility.Visible;
+
                 if (currentWebView.CoreWebView2 != null)
                 {
                     mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
@@ -178,12 +193,14 @@ namespace Starfruit
                 int currentIndex = TabControl.SelectedIndex;
                 if (currentIndex - 1 >= 0 && TabControl.Items.Count > 1)
                 {
+                    WebView_Grid.Children.Remove(currentWebView);
                     TabControl.SelectedIndex = currentIndex - 1;
                     selectedTabItem = (TabItem)TabControl.Items[currentIndex - 1];
                     TabControl.Items.Remove(tabItem);
                 }
                 else if (currentIndex - 1 < 0 && TabControl.Items.Count > 1)
                 {
+                    WebView_Grid.Children.Remove(currentWebView);
                     TabControl.SelectedIndex = currentIndex + 1;
                     selectedTabItem = (TabItem)TabControl.Items[currentIndex + 1];
                     TabControl.Items.Remove(tabItem);
@@ -196,6 +213,7 @@ namespace Starfruit
             else
             {
                 TabControl.Items.Remove(tabItem);
+                WebView_Grid.Children.Remove((WebView2)tabItem.Tag);
             }
         }
     }
