@@ -9,7 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="AddTab.png" />
     <None Remove="CloseTab.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="AddTab.png" />
   </ItemGroup>
 
   <ItemGroup>
