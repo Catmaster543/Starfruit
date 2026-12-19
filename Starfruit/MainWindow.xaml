@@ -337,21 +337,17 @@
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Name="BackButton" Click="BackButton_Click" Margin="5" Width="20" Height="20">
-                    <Button.Background>
-                        <SolidColorBrush>Red</SolidColorBrush>
-                    </Button.Background>
+                <Button Name="BackButton" Click="BackButton_Click" Margin="5" Width="20" Height="20"  Style="{DynamicResource AddTabButton}" BorderThickness="0" Background="Transparent">
+                    <Image Source="/BackButton.png"/>
                 </Button>
-                <Button Name="ForwardButton" Click="ForwardButton_Click" Margin="5" Width="20" Height="20">
-                    <Button.Background>
-                        <SolidColorBrush>lightblue</SolidColorBrush>
-                    </Button.Background>
+                <Button Name="ForwardButton" Click="ForwardButton_Click" Margin="5" Width="20" Height="20"  Style="{DynamicResource AddTabButton}" BorderThickness="0" Background="Transparent">
+                    <Image Source="/ForwardButton.png"/>
                 </Button>
-                <Button Name="RefreshButton" Click="RefreshButton_Click" Margin="5" Width="20" Height="20">
-
+                <Button Name="RefreshButton" Click="RefreshButton_Click" Margin="5" Width="20" Height="20"  Style="{DynamicResource AddTabButton}" BorderThickness="0" Background="Transparent">
+                    <Image Source="/RefreshButton.png"/>
                 </Button>
             </StackPanel>
-            <TextBox Margin="10,5,10,5" Grid.Column="1" VerticalAlignment="Top" Name="AddressBar_TextBox" KeyDown="AddressBar_TextBox_KeyDown"/>
+            <TextBox Margin="7,3,7,3" Height="24" FontSize="16" Grid.Column="1" VerticalAlignment="Top" Name="AddressBar_TextBox" KeyDown="AddressBar_TextBox_KeyDown"/>
             <StackPanel Orientation="Horizontal">
 
             </StackPanel>
