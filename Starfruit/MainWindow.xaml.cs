@@ -112,7 +112,7 @@ namespace Starfruit
         {
             currentWebView.GoBack();
         }
-
+        
         private void ForwardButton_Click(object sender, RoutedEventArgs e)
         {
             currentWebView.GoForward();
@@ -146,7 +146,7 @@ namespace Starfruit
         private void WebView_SourceChanged(object? sender, CoreWebView2SourceChangedEventArgs e)
         {
             AddressBar_TextBox.Text = currentWebView.Source.ToString();
-            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
+            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle + " - Starfruit";
         }
         
         private void UpdateTexts()
@@ -158,12 +158,12 @@ namespace Starfruit
         {
             currentWebView.CoreWebView2.HistoryChanged += CoreWebView_HistoryChanged;
             currentWebView.CoreWebView2.DocumentTitleChanged += CoreWebView_DocumentTitleChanged;
-            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
+            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle + " - Starfruit";
         }
 
         private void CoreWebView_DocumentTitleChanged(object? sender, object e)
         {
-            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
+            mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle + " - Starfruit";
             selectedTabItem.Header = currentWebView.CoreWebView2.DocumentTitle;
         }
 
