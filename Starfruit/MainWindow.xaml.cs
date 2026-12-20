@@ -15,7 +15,6 @@ namespace Starfruit
 {
     public partial class MainWindow : Window
     {
-        CoreWebView2 coreWebView;
         TabItem selectedTabItem;
         WebView2 currentWebView;
 
@@ -30,6 +29,7 @@ namespace Starfruit
 
             tabView.SourceChanged += WebView_SourceChanged;
             tabView.CoreWebView2InitializationCompleted += CoreWebView_InitCompleted;
+            //tabView.CoreWebView2.FaviconChanged += Favicon_Changed;
             Default_TabItem.Tag = tabView;
 
             currentWebView = tabView;
@@ -165,6 +165,11 @@ namespace Starfruit
         {
             mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle + " - Starfruit";
             selectedTabItem.Header = currentWebView.CoreWebView2.DocumentTitle;
+        }
+
+        private void Favicon_Changed(object? sender, object e)
+        {
+            
         }
 
         private void AddTab_ButtonClicked(object sender, RoutedEventArgs e)
