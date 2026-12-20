@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:Starfruit"
         xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800" Name="mainWindow">
+        Title="MainWindow" Height="450" Width="800" Name="mainWindow" FontFamily="Segoe UI" Background="#FF191919" StateChanged="mainWindow_StateChanged">
+    <!--#region Styling-->
     <Window.Resources>
         <SolidColorBrush x:Key="TabItem.Selected.Background" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="TabItem.Selected.Border" Color="#ACACAC"/>
@@ -32,10 +33,8 @@
                             </Grid.RowDefinitions>
                             <StackPanel Orientation="Horizontal">
                                 <TabPanel x:Name="headerPanel" Background="Transparent" Grid.Column="0" IsItemsHost="true" Margin="2,2,2,0" Grid.Row="0" KeyboardNavigation.TabIndex="1" Panel.ZIndex="1"/>
-                                <Button Click="AddTab_ButtonClicked" Margin="3" Height="20" Width="20">
-                                    <Button.Background>
-                                        <SolidColorBrush Color="ForestGreen"/>
-                                    </Button.Background>
+                                <Button Style="{DynamicResource AddTabButton}" Click="AddTab_ButtonClicked" Margin="3" Height="20" Width="20" Background="Transparent" BorderThickness="0">
+                                    <Image Source="/AddTab.png"/>
                                 </Button>
                             </StackPanel>
                             <!--Border x:Name="contentPanel" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Grid.Column="0" KeyboardNavigation.DirectionalNavigation="Contained" Grid.Row="1" KeyboardNavigation.TabIndex="2" KeyboardNavigation.TabNavigation="Local">
@@ -90,22 +89,23 @@
             </Setter>
         </Style>
         <LinearGradientBrush x:Key="TabItem.Static.Background" EndPoint="0,1" StartPoint="0,0">
-            <GradientStop Color="#F0F0F0" Offset="0.0"/>
-            <GradientStop Color="#E5E5E5" Offset="1.0"/>
+            <GradientStop Color="#FF1B1B1B" Offset="0.0"/>
+            <GradientStop Color="#FF1B1B1B" Offset="1.0"/>
         </LinearGradientBrush>
-        <SolidColorBrush x:Key="TabItem.Static.Border" Color="#ACACAC"/>
+        <SolidColorBrush x:Key="TabItem.Static.Border" Color="White"/>
         <LinearGradientBrush x:Key="TabItem.MouseOver.Background" EndPoint="0,1" StartPoint="0,0">
-            <GradientStop Color="#ECF4FC" Offset="0.0"/>
-            <GradientStop Color="#DCECFC" Offset="1.0"/>
+            <GradientStop Color="#FF373737" Offset="0.0"/>
+            <GradientStop Color="#FF373737" Offset="1.0"/>
         </LinearGradientBrush>
-        <SolidColorBrush x:Key="TabItem.MouseOver.Border" Color="#7EB4EA"/>
-        <SolidColorBrush x:Key="TabItem.Selected.Background1" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="TabItem.Selected.Border1" Color="#ACACAC"/>
-        <SolidColorBrush x:Key="TabItem.Disabled.Background" Color="#F0F0F0"/>
+        <SolidColorBrush x:Key="TabItem.MouseOver.Border" Color="White"/>
+        <SolidColorBrush x:Key="TabItem.Selected.Background1" Color="#FF333333"/>
+        <SolidColorBrush x:Key="TabItem.Selected.Border1" Color="#FFEDEDED"/>
+        <SolidColorBrush x:Key="TabItem.Disabled.Background" Color="#FF191919"/>
         <SolidColorBrush x:Key="TabItem.Disabled.Border" Color="#D9D9D9"/>
         <Style TargetType="{x:Type TabItem}">
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
             <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="Background" Value="{StaticResource TabItem.Static.Background}"/>
             <Setter Property="BorderBrush" Value="{StaticResource TabItem.Static.Border}"/>
             <Setter Property="Margin" Value="0"/>
@@ -120,12 +120,12 @@
                                 <ColumnDefinition Width="10*"/>
                                 <ColumnDefinition Width="20"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.ColumnSpan="2" x:Name="mainBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,0" Margin="0">
-                                <Border x:Name="innerBorder" Background="{StaticResource TabItem.Selected.Background1}" BorderBrush="{StaticResource TabItem.Selected.Border1}" BorderThickness="1,1,1,0" Margin="-1" Opacity="0"/>
+                            <Border CornerRadius="5,5,0,0" Grid.ColumnSpan="2" x:Name="mainBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,0" Margin="0">
+                                <Border CornerRadius="5,5,0,0" x:Name="innerBorder" Background="{StaticResource TabItem.Selected.Background1}" BorderBrush="{StaticResource TabItem.Selected.Border1}" BorderThickness="1,1,1,0" Margin="-1" Opacity="0"/>
                             </Border>
                             <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
-                            <Button Click="CloseTab_Click" Grid.Column="1" Margin="-4,5,1,1" Width="15" Height="15">
-                                
+                            <Button Click="CloseTab_Click" Grid.Column="1" Margin="-4,5,1,1" Width="15" Height="15" Style="{DynamicResource CloseButton}" BorderThickness="0">
+                                <Image Source="/CloseTab.png"/>
                             </Button>
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -294,47 +294,208 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style TargetType="Button" x:Key="CloseButton">
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border" Background="Transparent" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="LightGray"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Button" x:Key="AddTabButton">
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border" Background="Transparent" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="LightGray"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="TextBox.Static.Border" Color="#FFABAdB3"/>
+        <SolidColorBrush x:Key="TextBox.MouseOver.Border" Color="#FFB9B9B9"/>
+        <SolidColorBrush x:Key="TextBox.Focus.Border" Color="#FFE8E8E8"/>
+        <Style x:Key="AddressBar_TextBox" TargetType="{x:Type TextBox}">
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource TextBox.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="AllowDrop" Value="true"/>
+            <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
+            <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource TextBox.MouseOver.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource TextBox.Focus.Border}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsInactiveSelectionHighlightEnabled" Value="true"/>
+                        <Condition Property="IsSelectionActive" Value="false"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="SelectionBrush" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="FocusVisual1">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="2" StrokeDashArray="1 2" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" SnapsToDevicePixels="true" StrokeThickness="1"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
+        <SolidColorBrush x:Key="Button.Static.Border" Color="#FF707070"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FF3C3C3C"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FFB1B1B1"/>
+        <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FFE0E0E0"/>
+        <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FFCACACA"/>
+        <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
+        <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
+        <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
+        <Style x:Key="WindowControlsButton" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual1}"/>
+            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" CornerRadius="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true">
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.MouseOver.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.MouseOver.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
-    <Grid>
+    <!--#endregion-->
+    <!--#region Window code-->
+    <WindowChrome.WindowChrome>
+        
+        <WindowChrome CaptionHeight="20" ResizeBorderThickness="2" UseAeroCaptionButtons="False">
+            
+        </WindowChrome>
+    </WindowChrome.WindowChrome>
+    
+    <Grid Name="Root_Grid" Margin="0,2,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="25"/>
             <RowDefinition Height="40"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Grid Height="30" Grid.Row="1">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="75"/>
+        </Grid.ColumnDefinitions>
+
+        <TabControl Name="TabControl" SelectionChanged="TabControl_SelectionChanged" Style="{DynamicResource Tabs}">
+            <TabItem Name="Default_TabItem" Header="Google.com (hledat googlem)">
+
+            </TabItem>
+        </TabControl>
+
+        <Grid Name="WindowButtons_Grid" Grid.Column="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="25"/>
+                <ColumnDefinition Width="25"/>
+                <ColumnDefinition Width="25"/>
+            </Grid.ColumnDefinitions>
+            <Button Style="{DynamicResource WindowControlsButton}" WindowChrome.IsHitTestVisibleInChrome="True" Click="MinimizeWindow_ButtonClick" Grid.Column="0" Background="Transparent" Foreground="WhiteSmoke" FontFamily="Segoe MDL2 Assets" Content="&#xE921;" BorderThickness="0">
+                
+            </Button>
+            <Button Style="{DynamicResource WindowControlsButton}" WindowChrome.IsHitTestVisibleInChrome="True" Click="WindowModeButton_Click" Name="WindowMode_ButtonClick" Grid.Column="1" Background="Transparent" Foreground="WhiteSmoke" FontFamily="Segoe MDL2 Assets" Content="&#xE922;" BorderThickness="0">
+                
+            </Button>
+            <Button Style="{DynamicResource WindowControlsButton}" WindowChrome.IsHitTestVisibleInChrome="True" Click="CloseWindow_ButtonClick" Grid.Column="2" Background="Transparent" Foreground="WhiteSmoke" FontFamily="Segoe MDL2 Assets" Content="&#xE8BB;" BorderThickness="0">
+                
+            </Button>
+        </Grid>
+
+        <Grid Height="30" Grid.Row="1" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="108"/>
-                <ColumnDefinition/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Name="BackButton" Click="BackButton_Click" Margin="5" Width="20" Height="20">
-                    <Button.Background>
-                        <SolidColorBrush>Red</SolidColorBrush>
-                    </Button.Background>
+                <Button Name="BackButton" Click="BackButton_Click" Margin="5" Width="20" Height="20"  Style="{DynamicResource AddTabButton}" BorderThickness="0" Background="Transparent">
+                    <Image Source="/BackButton.png"/>
                 </Button>
-                <Button Name="ForwardButton" Click="ForwardButton_Click" Margin="5" Width="20" Height="20">
-                    <Button.Background>
-                        <SolidColorBrush>lightblue</SolidColorBrush>
-                    </Button.Background>
+                <Button Name="ForwardButton" Click="ForwardButton_Click" Margin="5" Width="20" Height="20"  Style="{DynamicResource AddTabButton}" BorderThickness="0" Background="Transparent">
+                    <Image Source="/ForwardButton.png"/>
                 </Button>
-                <Button Name="RefreshButton" Click="RefreshButton_Click" Margin="5" Width="20" Height="20">
-
+                <Button Name="RefreshButton" Click="RefreshButton_Click" Margin="5" Width="20" Height="20"  Style="{DynamicResource AddTabButton}" BorderThickness="0" Background="Transparent">
+                    <Image Source="/RefreshButton.png"/>
                 </Button>
             </StackPanel>
-            <TextBox Margin="10,5,10,5" Grid.Column="1" VerticalAlignment="Top" Name="AddressBar_TextBox" KeyDown="AddressBar_TextBox_KeyDown"/>
+            <TextBox Style="{DynamicResource AddressBar_TextBox}" Margin="7,3,7,3" Height="24" FontSize="16" Grid.Column="1" VerticalAlignment="Top" Name="AddressBar_TextBox" KeyDown="AddressBar_TextBox_KeyDown"  BorderBrush="Black" Foreground="#FFD4D4D4" Background="#FF2B2B2B"/>
             <StackPanel Orientation="Horizontal">
 
             </StackPanel>
         </Grid>
 
-        <Grid Name="WebView_Grid" Grid.Row="2">
+        <Grid Name="WebView_Grid" Grid.Row="2" Grid.ColumnSpan="2">
 
         </Grid>
-
-        <TabControl Name="TabControl" SelectionChanged="TabControl_SelectionChanged" Style="{DynamicResource Tabs}">
-            <TabItem Name="Default_TabItem" Header="Google.com (hledat googlem)">
-                
-            </TabItem>
-        </TabControl>
     </Grid>
+    <!--#endregion-->
 </Window>
