@@ -27,7 +27,7 @@ You might not even know, but base xaml is so, SO ugly.
 Thus I re-made the base templates into the **dark style Starfruit is shipped in**.
 The window controls (minimize, window mode/close) are also custom, as the moment I moved the tabs to the same row, the default ones disappeared.
 ## Technicalities
-The browser is **based on chromium**, as I've already stated, with its **wrapper** made **as a native windows app**lication **using XAML & C#**. Note that the currently listed features have been tested under normal use, but some edge-cases might result in you crashing the browser, so be nice, ok? :)
+The browser is **based on chromium**, as I've already stated, with its **wrapper** made **as a native windows app**lication **using XAML & C#**. I've measured the browser to use approximately ~200mb of RAM with one tab open, compared to firefox eating up ~900mb (on the exact same page for comparison). Note that the currently listed features have been tested under normal use, but some edge-cases might result in you crashing the browser, so be nice, ok? :)
 ## AI Usage declaration
 The project, as is, includes **no generative AI content**.
 Not the readme either; check my lapse if you think otherwise, I have a timelapse of me literary writing these very words.
