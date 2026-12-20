@@ -12,6 +12,7 @@
     <None Remove="AddTab.png" />
     <None Remove="BackButton.png" />
     <None Remove="CloseTab.png" />
+    <None Remove="ErrorIcon.png" />
     <None Remove="ForwardButton.png" />
     <None Remove="RefreshButton.png" />
   </ItemGroup>
@@ -27,6 +28,7 @@
   <ItemGroup>
     <Resource Include="BackButton.png" />
     <Resource Include="CloseTab.png" />
+    <Resource Include="ErrorIcon.png" />
     <Resource Include="ForwardButton.png" />
     <Resource Include="RefreshButton.png" />
   </ItemGroup>

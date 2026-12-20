@@ -41,44 +41,50 @@ namespace Starfruit
         {
             if (e.Key == Key.Enter)
             {
-                if (AddressBar_TextBox.Text.Contains("https://") || AddressBar_TextBox.Text.Contains("http://"))
+                try
                 {
-                    if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
+                    if (AddressBar_TextBox.Text.Contains("https://") || AddressBar_TextBox.Text.Contains("http://"))
                     {
-                        string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
-                        currentWebView.Source = new Uri(escapedLink);
+                        if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
+                        {
+                            currentWebView.Source = new Uri(AddressBar_TextBox.Text);
+                        }
+                        else
+                        {
+                            Search();
+                        }
+                    }
+                    else if (AddressBar_TextBox.Text.Contains("."))
+                    {
+                        if (Uri.TryCreate("https://" + AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
+                        {
+                            string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
+                            currentWebView.Source = new Uri("https://" + AddressBar_TextBox.Text);
+                        }
+                        else
+                        {
+                            Search();
+                        }
+                    }
+                    else if (AddressBar_TextBox.Text.ToLower().Contains("localhost"))
+                    {
+                        if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
+                        {
+                            currentWebView.Source = address;
+                        }
+                        else
+                        {
+                            Search();
+                        }
                     }
                     else
                     {
                         Search();
                     }
                 }
-                else if (AddressBar_TextBox.Text.Contains("."))
+                catch (Exception ex)
                 {
-                    if (Uri.TryCreate("https://" + AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
-                    {
-                        string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
-                        currentWebView.Source = new Uri("https://" + escapedLink);
-                    }
-                    else
-                    {
-                        Search();
-                    }
-                }
-                else if (AddressBar_TextBox.Text.ToLower().Contains("localhost"))
-                {
-                    if (Uri.TryCreate(AddressBar_TextBox.Text, UriKind.Absolute, out Uri address))
-                    {
-                        currentWebView.Source = address;
-                    }
-                    else
-                    {
-                        Search();
-                    }
-                }
-                else
-                {
-                    Search();
+                    ThrowUnknownSearch(AddressBar_TextBox.Text);
                 }
             }
         }
@@ -87,6 +93,19 @@ namespace Starfruit
         {
             string escapedLink = Uri.EscapeDataString(AddressBar_TextBox.Text);
             currentWebView.Source = new Uri("https://google.com/search?q=" + escapedLink);
+        }
+
+        private void ThrowUnknownSearch(string targetAddress)
+        {
+            SearchError_Panel.Visibility = Visibility.Visible;
+            SearchErrorTextBlock.Text = $"Unable to reach \"{targetAddress}\", are you sure there isn't a typo?";
+            WebView_Grid.Visibility = Visibility.Collapsed;
+        }
+
+        private void DeThrowError()
+        {
+            SearchError_Panel.Visibility = Visibility.Collapsed;
+            WebView_Grid.Visibility = Visibility.Visible;
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
@@ -172,6 +191,8 @@ namespace Starfruit
                 currentWebView = (WebView2)selectedTabItem.Tag;
 
                 currentWebView.Visibility = Visibility.Visible;
+
+                DeThrowError();
 
                 if (currentWebView.CoreWebView2 != null)
                 {
