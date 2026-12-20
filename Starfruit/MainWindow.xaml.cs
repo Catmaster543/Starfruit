@@ -201,7 +201,7 @@ namespace Starfruit
 
                 if (currentWebView.CoreWebView2 != null)
                 {
-                    mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle;
+                    mainWindow.Title = currentWebView.CoreWebView2.DocumentTitle + " - Starfruit";
                 }
                 else
                 {
