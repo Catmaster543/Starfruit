@@ -231,5 +231,27 @@ namespace Starfruit
                 Root_Grid.Margin = new Thickness(SystemParameters.WindowNonClientFrameThickness.Bottom);
             }
         }
+
+        private void MinimizeWindow_ButtonClick(object sender, RoutedEventArgs e)
+        {
+            mainWindow.WindowState = WindowState.Minimized;
+        }
+
+        private void WindowModeButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (mainWindow.WindowState == WindowState.Maximized)
+            {
+                mainWindow.WindowState = WindowState.Normal;
+            }
+            else
+            {
+                mainWindow.WindowState = WindowState.Maximized;
+            }
+        }
+
+        private void CloseWindow_ButtonClick(Object sender, RoutedEventArgs e)
+        {
+            mainWindow.Close();
+        }
     }
 }
