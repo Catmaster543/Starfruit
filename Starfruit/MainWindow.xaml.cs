@@ -33,6 +33,8 @@ namespace Starfruit
             Default_TabItem.Tag = tabView;
 
             currentWebView = tabView;
+
+            Root_Grid.Margin = new Thickness(SystemParameters.WindowNonClientFrameThickness.Bottom);
         }
 
         private void AddressBar_TextBox_KeyDown(object sender, KeyEventArgs e)
@@ -214,6 +216,19 @@ namespace Starfruit
             {
                 TabControl.Items.Remove(tabItem);
                 WebView_Grid.Children.Remove((WebView2)tabItem.Tag);
+            }
+        }
+
+        private void mainWindow_StateChanged(object sender, EventArgs e)
+        {
+            if (mainWindow.WindowState == WindowState.Maximized)
+            {
+                Thickness thickness = new Thickness(SystemParameters.WindowResizeBorderThickness.Bottom + 5);
+                Root_Grid.Margin = thickness;
+            }
+            else
+            {
+                Root_Grid.Margin = new Thickness(SystemParameters.WindowNonClientFrameThickness.Bottom);
             }
         }
     }
